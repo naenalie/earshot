@@ -300,6 +300,16 @@ button { font: inherit; color: inherit; }
   margin: 14px 0 6px;
   font-size: 19px;
 }
+.status .big {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 0 8px;
+  font-family: var(--display);
+  font-size: 24px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  transform: rotate(-2deg);
+}
 .status b, .status strong { font-weight: 400; background: var(--yellow); padding: 0 4px; }
 
 /* ---------- ribbon and ticket buttons ---------- */
@@ -318,6 +328,7 @@ button { font: inherit; color: inherit; }
 .ribbon:hover:not(:disabled), .ticket:hover:not(:disabled) { transform: rotate(-1.5deg) scale(1.03); }
 .ribbon:active:not(:disabled), .ticket:active:not(:disabled) { transform: scale(0.97); }
 .ribbon:disabled, .ticket:disabled { cursor: not-allowed; opacity: 0.45; }
+.ribbon.is-on:disabled { opacity: 1; cursor: default; }
 .ribbon:focus-visible, .ticket:focus-visible { outline: 3px dashed var(--ink); outline-offset: 6px; }
 
 .ribbon { width: 100%; max-width: 330px; }
@@ -482,7 +493,7 @@ button { font: inherit; color: inherit; }
 }
 .tab:hover:not(:disabled) { transform: translateY(-4px) rotate(-2deg); }
 .tab:active:not(:disabled) { transform: scale(0.95); }
-.tab:disabled { cursor: not-allowed; opacity: 0.45; }
+.tab:disabled { cursor: not-allowed; opacity: 0.6; filter: grayscale(0.6); }
 .tab:focus-visible { outline: 3px dashed var(--ink); outline-offset: 5px; }
 
 /* a taped note */
