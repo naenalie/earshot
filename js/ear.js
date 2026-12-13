@@ -3,7 +3,7 @@
 // site; no sound leaves the page.
 
 import { AudioClassifier, FilesetResolver } from '../vendor/mediapipe/audio_bundle.mjs';
-import { groupScores } from './groups.js';
+import { groupScores } from './groups.js?v=4';
 
 let classifier = null;
 let loading = null;

@@ -1,8 +1,8 @@
-import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js';
-import { GROUPS } from './groups.js';
-import { Listener, Player } from './audio.js';
-import { encode, decode, quantize } from './codec.js';
-import { loadEar } from './ear.js';
+import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=4';
+import { GROUPS } from './groups.js?v=4';
+import { Listener, Player } from './audio.js?v=4';
+import { encode, decode, quantize } from './codec.js?v=4';
+import { loadEar } from './ear.js?v=4';
 
 const $ = (id) => document.getElementById(id);
 const posterEl = $('poster');
