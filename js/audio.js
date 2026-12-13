@@ -1,8 +1,8 @@
 // audio.js: listens (mic or the demo tune), measures each 50 ms slice,
 // asks the AI what it hears every half second, and plays a poster back.
 
-import { FPS } from './poster.js?v=10';
-import { hear } from './ear.js?v=10';
+import { FPS } from './poster.js?v=11';
+import { hear } from './ear.js?v=11';
 
 const FFT = 2048;
 

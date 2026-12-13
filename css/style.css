@@ -685,6 +685,11 @@ button { font: inherit; color: inherit; }
   .hang-big { font-size: 24px; }
   .title-sub { font-size: 20px; }
 }
+@media (max-width: 600px) {
+  .top { padding-top: 6px; }
+  .hang-tag { position: relative; right: auto; top: auto; display: inline-block; margin: 0 0 10px; transform: rotate(-5deg); }
+  .title { font-size: 58px; }
+}
 @media (max-width: 520px) {
   body { font-size: 18px; }
   .card-main { padding: 30px 16px 22px; }
