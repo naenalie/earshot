@@ -3,7 +3,7 @@
 // site; no sound leaves the page.
 
 import { AudioClassifier, FilesetResolver } from '../vendor/mediapipe/audio_bundle.mjs';
-import { groupScores } from './groups.js?v=6';
+import { groupScores } from './groups.js?v=7';
 
 let classifier = null;
 let loading = null;
@@ -31,8 +31,10 @@ export function loadEar(base = new URL('..', import.meta.url).href) {
 export function hear(samples, sampleRate) {
   if (!classifier) return null;
   const results = classifier.classify(samples, sampleRate);
-  const last = results[results.length - 1];
-  const cats = last?.classifications?.[0]?.categories || [];
+  // MediaPipe cuts the clip into 0.975 s windows and pads the last one with
+  // zeros, so the first window is the only one that is all real sound.
+  const first = results[0];
+  const cats = first?.classifications?.[0]?.categories || [];
   const { group, scores } = groupScores(cats);
   return {
     top: cats.slice(0, 3).map((c) => ({ name: c.displayName || c.categoryName, score: c.score })),

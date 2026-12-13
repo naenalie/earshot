@@ -1,8 +1,8 @@
 // audio.js: listens (mic or the demo tune), measures each 50 ms slice,
 // asks the AI what it hears every half second, and plays a poster back.
 
-import { FPS } from './poster.js?v=6';
-import { hear } from './ear.js?v=6';
+import { FPS } from './poster.js?v=7';
+import { hear } from './ear.js?v=7';
 
 const FFT = 2048;
 
@@ -86,7 +86,7 @@ export class Listener {
   // (ScriptProcessorNode is deprecated and stays silent in some browsers.)
   listenTo(node) {
     const ctx = this.ctx;
-    this.ring = new Float32Array(Math.round(ctx.sampleRate * 0.975));
+    this.ring = new Float32Array(Math.round(ctx.sampleRate * 1.0));
     this.ringPos = 0;
     this.tap = ctx.createAnalyser();
     this.tap.fftSize = 8192;
