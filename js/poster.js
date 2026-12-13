@@ -384,8 +384,13 @@ function doodles(rand, bg) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+// Bowlby One advance widths (em) so the headline always fits its arc.
+const HEAD_W = {"A": 0.8, "B": 0.767, "C": 0.76, "D": 0.805, "E": 0.638, "F": 0.618, "G": 0.821, "H": 0.808, "I": 0.411, "J": 0.675, "K": 0.804, "L": 0.618, "M": 1.071, "N": 0.843, "O": 0.803, "P": 0.746, "Q": 0.802, "R": 0.762, "S": 0.725, "T": 0.644, "U": 0.789, "V": 0.759, "W": 1.04, "X": 0.781, "Y": 0.744, "Z": 0.681, " ": 0.35, "!": 0.387, "?": 0.547};
+
 function headline(title, color) {
-  const size = title.length <= 6 ? 150 : title.length <= 8 ? 128 : 112;
+  const ems = [...title].reduce((w, c) => w + (HEAD_W[c] ?? 0.8), 0);
+  // the arc is about 797 units long; keep some spare so nothing gets cut at the ends
+  const size = Math.min(150, Math.floor((750 - title.length * 2) / ems));
   return `<path id="arc" d="M70,250 Q450,40 830,250" fill="none"/>`
     + `<text font-family="Bowlby One, Arial Black, sans-serif" font-size="${size}" fill="${color}" letter-spacing="2">`
     + `<textPath href="#arc" startOffset="50%" text-anchor="middle">${esc(title)}</textPath></text>`;
