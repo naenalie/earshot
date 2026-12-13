@@ -6,7 +6,7 @@ Sing, talk, laugh, whistle or clap into your mic. A sound-recognition model runs
 
 **Try it:** https://naenalie.github.io/earshot/
 
-![A poster made by Earshot](docs/screenshot.png)
+![Earshot: the mic card and a poster the AI printed from a demo tune](docs/screenshot.png)
 
 ## What happens when you press the mic
 
@@ -73,7 +73,7 @@ node --test tests/*.mjs
 
 - [YAMNet](https://www.kaggle.com/models/google/yamnet) by Google, Apache 2.0, in the MediaPipe audio classifier build.
 - [MediaPipe Tasks Audio](https://www.npmjs.com/package/@mediapipe/tasks-audio) by Google, Apache 2.0. Its license and notice files are in `vendor/mediapipe/`.
-- Fonts: Bowlby One and Rubik, both under the SIL Open Font License.
+- Fonts: Bowlby One, Rubik and Patrick Hand, all under the SIL Open Font License.
 
 ## License
 
