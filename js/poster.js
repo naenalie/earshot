@@ -7,7 +7,7 @@
 //   g  what the AI heard, an index into GROUPS
 //   o  true when a new sound starts
 
-import { GROUPS } from './groups.js?v=12';
+import { GROUPS } from './groups.js?v=13';
 
 export const FPS = 20;
 export const MAX_SECONDS = 40;
@@ -375,7 +375,7 @@ function doodles(rand, bg) {
   let out = '';
   for (let k = 0; k < 34; k++) {
     const x = 30 + rand() * (PW - 60);
-    const y = 30 + rand() * (PH - 60);
+    const y = 30 + rand() * (PH - 230); // keep the footer text clear
     const a = rand() * Math.PI;
     const L = 8 + rand() * 9;
     out += `<path d="M${r1(x)},${r1(y)}l${r1(Math.cos(a) * L)},${r1(Math.sin(a) * L)}" stroke="${COLORS[pick[k % pick.length]]}" stroke-width="7" stroke-linecap="round"/>`;
