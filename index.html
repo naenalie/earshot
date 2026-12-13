@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earshot · an AI listens, then prints you a poster</title>
+<meta name="description" content="Sing, talk, laugh, whistle or clap. A sound-recognition AI running in your browser works out what it hears and prints it as a one-of-a-kind poster.">
+<meta name="theme-color" content="#293379">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5a300' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M11 20c0-6 2-10 6-10s5 3 5 5-3 3-3 5-1 3-3 3' fill='none' stroke='%23141414' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg class="doodles" aria-hidden="true" viewBox="0 0 1440 1700" preserveAspectRatio="none">
+  <g stroke="#e5a300" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M90 260l26-10M140 330l10 24M60 420l28 6M1330 120l-14 22M1380 190l26 4M1290 520l20-16M1360 880l-26 8M120 1180l22 14M70 1260l-6 26M1340 1400l24-12M700 1620l18 18M820 1580l-20 12"/>
+  </g>
+  <g fill="#f3a6c0">
+    <circle cx="1260" cy="300" r="8"/><circle cx="1290" cy="330" r="5"/><circle cx="200" cy="1100" r="7"/><circle cx="230" cy="1080" r="4"/><circle cx="1180" cy="1300" r="6"/>
+  </g>
+  <path d="M40 700c30-20 50 20 80 0s50 20 80 0" stroke="#a6af32" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M1250 1000c30-20 50 20 80 0s50 20 80 0" stroke="#ee7302" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
+
+<main class="page">
+  <section class="left">
+    <h1 class="title">
+      <svg viewBox="0 0 520 200" role="img" aria-label="Earshot">
+        <path id="titleArc" d="M30 185 Q260 -15 490 185" fill="none"/>
+        <text class="title-text"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">EARSHOT</textPath></text>
+      </svg>
+    </h1>
+    <p class="lede">Sing, talk, laugh, whistle or clap. An AI in your browser works out what it's hearing and prints it as a poster nobody else will ever get.</p>
+
+    <div class="mic-wrap">
+      <svg class="waves" viewBox="-160 -120 320 240" aria-hidden="true">
+        <g stroke="#e5a300" stroke-width="9" stroke-linecap="round" fill="none">
+          <path d="M-78 -40q-18 40 0 80"/><path d="M78 -40q18 40 0 80"/>
+          <path d="M-104 -62q-30 62 0 124"/><path d="M104 -62q30 62 0 124"/>
+          <path d="M-130 -84q-42 84 0 168"/><path d="M130 -84q42 84 0 168"/>
+        </g>
+      </svg>
+      <button id="rec" class="mic" type="button" aria-label="Start listening with your microphone">
+        <svg viewBox="-60 -80 120 170" aria-hidden="true">
+          <g class="mic-art">
+            <path d="M-34 6c0 30 14 44 34 44s34-14 34-44" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+            <path d="M0 50v26M-22 78h44" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+            <rect x="-22" y="-66" width="44" height="92" rx="22" fill="#f3a6c0" stroke="#141414" stroke-width="7"/>
+            <path d="M-22 -30h18M-22 -14h12M-22 2h18" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <rect class="stop-mark" x="-22" y="-22" width="44" height="44" rx="6" fill="#141414"/>
+        </svg>
+      </button>
+      <p class="mic-label" id="micLabel">tap the mic &amp; make noise</p>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite">Up to 40 seconds. Mix it up: hum, then laugh, then clap.</p>
+
+    <div class="ai" id="ai" aria-live="off">
+      <p class="ai-head" id="aiHead">the AI is hearing</p>
+      <ol class="ai-bars" id="aiBars">
+        <li><span class="ai-name">waiting…</span><span class="ai-bar"><i style="width:0%"></i></span><span class="ai-pct"></span></li>
+        <li><span class="ai-name">&nbsp;</span><span class="ai-bar"><i style="width:0%"></i></span><span class="ai-pct"></span></li>
+        <li><span class="ai-name">&nbsp;</span><span class="ai-bar"><i style="width:0%"></i></span><span class="ai-pct"></span></li>
+      </ol>
+      <p class="ai-draws" id="aiDraws">&nbsp;</p>
+    </div>
+
+    <div class="actions">
+      <button id="demo" class="pill" type="button">no mic? play a demo tune</button>
+      <button id="play" class="pill" type="button" disabled>play the poster</button>
+      <button id="share" class="pill" type="button" disabled>copy link</button>
+      <button id="again" class="pill" type="button" disabled>start over</button>
+    </div>
+
+    <div class="save">
+      <span class="save-head">keep it</span>
+      <div class="save-row">
+        <button id="png" class="pill" type="button" disabled>poster png</button>
+        <button id="svg" class="pill" type="button" disabled>svg</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="poster" id="poster" aria-label="Your poster"></div>
+  </section>
+
+  <section class="legend">
+    <h2>what each sound draws</h2>
+    <ul id="legend"></ul>
+    <p class="legend-more">The biggest share of what the AI heard picks the poster's colour and its headline. Time runs along the dotted line like a snake. Higher notes sit higher on it, louder sounds draw fatter shapes.</p>
+  </section>
+
+  <footer class="notes">
+    <p><b>How the AI works.</b> Every half second the last second of sound goes through YAMNet, a sound-recognition model from Google that knows 521 kinds of sound. It runs on your device with MediaPipe. Pitch is tracked separately with the YIN algorithm.</p>
+    <p><b>Your mic stays here.</b> Nothing is uploaded. The share link only holds numbers (pitch, loudness, sound type), never a recording.</p>
+    <p class="corner">EARSHOT<br>a poster of what the AI heard</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="alert"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
