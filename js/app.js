@@ -1,8 +1,8 @@
-import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=11';
-import { GROUPS } from './groups.js?v=11';
-import { Listener, Player } from './audio.js?v=11';
-import { encode, decode, quantize } from './codec.js?v=11';
-import { loadEar } from './ear.js?v=11';
+import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=12';
+import { GROUPS } from './groups.js?v=12';
+import { Listener, Player } from './audio.js?v=12';
+import { encode, decode, quantize } from './codec.js?v=12';
+import { loadEar } from './ear.js?v=12';
 
 const $ = (id) => document.getElementById(id);
 const posterEl = $('poster');
@@ -245,9 +245,9 @@ async function embeddedFonts() {
     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return `data:font/woff2;base64,${btoa(bin)}`;
   };
-  const [bowlby, rubik] = await Promise.all([load('BowlbyOne.woff2'), load('Rubik.woff2')]);
-  fontCss = `@font-face{font-family:'Bowlby One';src:url(${bowlby}) format('woff2')}`
-    + `@font-face{font-family:'Rubik';font-weight:300 900;src:url(${rubik}) format('woff2')}`;
+  const [chewy, poppins] = await Promise.all([load('Chewy-400.woff2'), load('Poppins-700.woff2')]);
+  fontCss = `@font-face{font-family:'Chewy';src:url(${chewy}) format('woff2')}`
+    + `@font-face{font-family:'Poppins';font-weight:700;src:url(${poppins}) format('woff2')}`;
   return fontCss;
 }
 

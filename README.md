@@ -73,7 +73,7 @@ node --test tests/*.mjs
 
 - [YAMNet](https://www.kaggle.com/models/google/yamnet) by Google, Apache 2.0, in the MediaPipe audio classifier build.
 - [MediaPipe Tasks Audio](https://www.npmjs.com/package/@mediapipe/tasks-audio) by Google, Apache 2.0. Its license and notice files are in `vendor/mediapipe/`.
-- Fonts: Bowlby One, Rubik and Patrick Hand, all under the SIL Open Font License.
+- Fonts: Chewy (Apache License 2.0), Poppins and Gaegu (SIL Open Font License).
 
 ## License
 

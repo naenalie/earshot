@@ -7,20 +7,21 @@
 //   g  what the AI heard, an index into GROUPS
 //   o  true when a new sound starts
 
-import { GROUPS } from './groups.js?v=11';
+import { GROUPS } from './groups.js?v=12';
 
 export const FPS = 20;
 export const MAX_SECONDS = 40;
-export const INK = '#141414';
+export const INK = '#2b1a12';
+// the bakery-box palette: cocoa, caramel, butter, sky, peach
 export const COLORS = {
-  blue: '#293379',
-  red: '#b81817',
-  yellow: '#e5a300',
-  lettuce: '#a6af32',
-  beans: '#607829',
-  orange: '#ee7302',
-  cream: '#f3e6c8',
-  pink: '#f3a6c0',
+  blue: '#3b2318', // cocoa
+  red: '#b5681f', // caramel
+  yellow: '#f3d58b', // butter
+  lettuce: '#a8d2ee', // sky
+  beans: '#4f7fae', // denim
+  orange: '#de9a45', // honey
+  cream: '#fbf0dc', // milk
+  pink: '#f4c4a1', // peach
 };
 
 const PW = 900;
@@ -384,32 +385,32 @@ function doodles(rand, bg) {
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-// Bowlby One advance widths (em) so the headline always fits its arc.
-const HEAD_W = {"A": 0.8, "B": 0.767, "C": 0.76, "D": 0.805, "E": 0.638, "F": 0.618, "G": 0.821, "H": 0.808, "I": 0.411, "J": 0.675, "K": 0.804, "L": 0.618, "M": 1.071, "N": 0.843, "O": 0.803, "P": 0.746, "Q": 0.802, "R": 0.762, "S": 0.725, "T": 0.644, "U": 0.789, "V": 0.759, "W": 1.04, "X": 0.781, "Y": 0.744, "Z": 0.681, " ": 0.35, "!": 0.387, "?": 0.547};
+// Chewy advance widths (em) so the headline always fits its arc.
+const HEAD_W = {"A": 0.557, "B": 0.476, "C": 0.471, "D": 0.547, "E": 0.47, "F": 0.403, "G": 0.521, "H": 0.533, "I": 0.352, "J": 0.426, "K": 0.525, "L": 0.49, "M": 0.745, "N": 0.633, "O": 0.525, "P": 0.477, "Q": 0.532, "R": 0.511, "S": 0.354, "T": 0.372, "U": 0.588, "V": 0.485, "W": 0.64, "X": 0.479, "Y": 0.435, "Z": 0.429, " ": 0.235, "!": 0.242, "?": 0.488};
 
 function headline(title, color) {
-  const ems = [...title].reduce((w, c) => w + (HEAD_W[c] ?? 0.8), 0);
+  const ems = [...title].reduce((w, c) => w + (HEAD_W[c] ?? 0.55), 0);
   // the arc is about 797 units long; keep some spare so nothing gets cut at the ends
-  const size = Math.min(150, Math.floor((750 - title.length * 2) / ems));
+  const size = Math.min(180, Math.floor((750 - title.length * 2) / ems));
   return `<path id="arc" d="M70,250 Q450,40 830,250" fill="none"/>`
-    + `<text font-family="Bowlby One, Arial Black, sans-serif" font-size="${size}" fill="${color}" letter-spacing="2">`
+    + `<text font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="${size}" fill="${color}" letter-spacing="2">`
     + `<textPath href="#arc" startOffset="50%" text-anchor="middle">${esc(title)}</textPath></text>`;
 }
 
 function footer(sum, fg, accent, number) {
   const lines = sum.shares.slice(0, 3);
-  let out = `<text x="70" y="1048" font-family="Bowlby One, Arial Black, sans-serif" font-size="24" fill="${accent}">THE AI HEARD</text>`;
+  let out = `<text x="70" y="1048" font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="30" fill="${accent}">the AI heard</text>`;
   if (!lines.length) {
-    out += `<text x="70" y="1090" font-family="Rubik, sans-serif" font-weight="800" font-size="28" fill="${fg}">nothing yet</text>`;
+    out += `<text x="70" y="1090" font-family="Poppins, sans-serif" font-weight="700" font-size="28" fill="${fg}">nothing yet</text>`;
   }
   lines.forEach((s, k) => {
-    out += `<text x="70" y="${1088 + k * 38}" font-family="Rubik, sans-serif" font-weight="800" font-size="30" fill="${fg}">${s.pct}% ${esc(s.name)}</text>`;
+    out += `<text x="70" y="${1088 + k * 38}" font-family="Poppins, sans-serif" font-weight="700" font-size="30" fill="${fg}">${s.pct}% ${esc(s.name)}</text>`;
   });
-  out += `<text x="830" y="1100" text-anchor="end" font-family="Bowlby One, Arial Black, sans-serif" font-size="64" fill="${fg}">${sum.seconds.toFixed(1)}s</text>`;
+  out += `<text x="830" y="1100" text-anchor="end" font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="64" fill="${fg}">${sum.seconds.toFixed(1)}s</text>`;
   if (sum.note) {
-    out += `<text x="830" y="1140" text-anchor="end" font-family="Rubik, sans-serif" font-weight="800" font-size="28" fill="${fg}">mostly ${esc(sum.note)}</text>`;
+    out += `<text x="830" y="1140" text-anchor="end" font-family="Poppins, sans-serif" font-weight="700" font-size="28" fill="${fg}">mostly ${esc(sum.note)}</text>`;
   }
-  out += `<text x="830" y="1172" text-anchor="end" font-family="Bowlby One, Arial Black, sans-serif" font-size="16" fill="${accent}">EARSHOT No. ${String(number % 10000).padStart(4, '0')}</text>`;
+  out += `<text x="830" y="1172" text-anchor="end" font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="24" fill="${accent}">earshot no. ${String(number % 10000).padStart(4, '0')}</text>`;
   return out;
 }
 

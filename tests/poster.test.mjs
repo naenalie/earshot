@@ -56,7 +56,7 @@ test('poster renders clean svg at every step', () => {
   }
   const { svg } = renderPoster(sample);
   assert.ok(svg.includes('SAY IT'));
-  assert.ok(svg.includes('THE AI HEARD'));
+  assert.ok(svg.includes('the AI heard'));
   assert.ok(!/NaN/.test(renderPoster([]).svg));
 });
 
