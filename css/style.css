@@ -189,6 +189,7 @@ body {
   box-shadow: 2px 2px 0 var(--ink);
   position: relative;
 }
+.chip.is-on:disabled { border-color: var(--ink); color: var(--cream); box-shadow: 2px 2px 0 var(--ink); cursor: default; }
 .chip.is-on::after {
   content: '★';
   position: absolute;

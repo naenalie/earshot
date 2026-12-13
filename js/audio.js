@@ -1,8 +1,8 @@
 // audio.js: listens (mic or the demo tune), measures each 50 ms slice,
 // asks the AI what it hears every half second, and plays a poster back.
 
-import { FPS } from './poster.js?v=5';
-import { hear } from './ear.js?v=5';
+import { FPS } from './poster.js?v=6';
+import { hear } from './ear.js?v=6';
 
 const FFT = 2048;
 
@@ -81,25 +81,34 @@ export class Listener {
     this.listenTo(this.source);
   }
 
-  // Keeps the last second of raw samples for the classifier.
+  // Keeps the last second of raw samples for the classifier. A second
+  // analyser is read on every frame tick and the new samples go into a ring.
+  // (ScriptProcessorNode is deprecated and stays silent in some browsers.)
   listenTo(node) {
     const ctx = this.ctx;
     this.ring = new Float32Array(Math.round(ctx.sampleRate * 0.975));
     this.ringPos = 0;
-    this.tap = ctx.createScriptProcessor(2048, 1, 1);
-    const mute = ctx.createGain();
-    mute.gain.value = 0;
-    this.tap.onaudioprocess = (ev) => {
-      const input = ev.inputBuffer.getChannelData(0);
-      for (let i = 0; i < input.length; i++) {
-        this.ring[this.ringPos] = input[i];
-        this.ringPos = (this.ringPos + 1) % this.ring.length;
-      }
-    };
+    this.tap = ctx.createAnalyser();
+    this.tap.fftSize = 8192;
+    this.tapBuf = new Float32Array(this.tap.fftSize);
+    this.tapTime = null;
     node.connect(this.tap);
-    this.tap.connect(mute);
-    mute.connect(ctx.destination);
-    this.tapNodes = [this.tap, mute];
+    this.tapNodes = [this.tap];
+  }
+
+  capture() {
+    if (!this.tap) return;
+    const now = this.ctx.currentTime;
+    const fresh = this.tapTime === null ? this.tapBuf.length
+      : Math.min(this.tapBuf.length, Math.round((now - this.tapTime) * this.ctx.sampleRate));
+    this.tapTime = now;
+    if (fresh <= 0) return;
+    this.tap.getFloatTimeDomainData(this.tapBuf);
+    const from = this.tapBuf.length - fresh;
+    for (let i = from; i < this.tapBuf.length; i++) {
+      this.ring[this.ringPos] = this.tapBuf[i];
+      this.ringPos = (this.ringPos + 1) % this.ring.length;
+    }
   }
 
   lastSecond() {
@@ -134,6 +143,7 @@ export class Listener {
     let prevA = 0;
     let sinceOnset = 99;
     this.timer = setInterval(() => {
+      this.capture();
       this.analyser.getFloatTimeDomainData(time);
       let sq = 0;
       for (let i = 0; i < time.length; i++) sq += time[i] * time[i];
@@ -169,7 +179,6 @@ export class Listener {
     this.timer = null;
     (this.tapNodes || []).forEach((node) => node.disconnect());
     this.tapNodes = [];
-    if (this.tap) this.tap.onaudioprocess = null;
     if (this.source) this.source.disconnect();
     if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
     this.demoNodes.forEach((node) => {
