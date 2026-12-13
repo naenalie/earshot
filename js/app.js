@@ -23,6 +23,7 @@ let raf = 0;
 let lastDraw = 0;
 let group = 0; // what the AI heard most recently
 let groupFrom = 0; // first frame that has not had a guess yet
+let listenKind = null;
 
 function draw(opts = {}) {
   posterEl.innerHTML = renderPoster(frames, opts).svg;
@@ -84,10 +85,13 @@ function refreshButtons() {
   micBtn.setAttribute('aria-label', mode === 'listening' ? 'Stop listening' : 'Start listening with your microphone');
   micLabel.textContent = mode === 'listening' ? 'tap to stop' : mode === 'loading' ? 'waking up the AI…' : 'tap the mic & make noise';
   $('play').textContent = mode === 'playing' ? 'stop' : 'play the poster';
+  $('play').classList.toggle('is-on', mode === 'playing');
+  $('demo').classList.toggle('is-on', mode === 'listening' && listenKind === 'demo');
 }
 
 async function startListening(kind) {
   if (mode !== 'idle') return;
+  listenKind = kind;
   mode = 'loading';
   refreshButtons();
   say('Waking up the AI. The first time it downloads about 8 MB, then your browser keeps it.');

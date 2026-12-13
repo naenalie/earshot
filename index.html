@@ -29,6 +29,7 @@
         <text class="title-text"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">EARSHOT</textPath></text>
       </svg>
     </h1>
+    <span class="stamp stamp-ai" aria-hidden="true">AI on<br>device<br><b>521</b>sounds</span>
     <p class="lede">Sing, talk, laugh, whistle or clap. An AI in your browser works out what it's hearing and prints it as a poster nobody else will ever get.</p>
 
     <div class="mic-wrap">
@@ -56,6 +57,7 @@
     <p class="status" id="status" role="status" aria-live="polite">Up to 40 seconds. Mix it up: hum, then laugh, then clap.</p>
 
     <div class="ai" id="ai" aria-live="off">
+      <span class="tag tag-live" aria-hidden="true">LIVE</span>
       <p class="ai-head" id="aiHead">the AI is hearing</p>
       <ol class="ai-bars" id="aiBars">
         <li><span class="ai-name">waiting…</span><span class="ai-bar"><i style="width:0%"></i></span><span class="ai-pct"></span></li>
@@ -66,26 +68,34 @@
     </div>
 
     <div class="actions">
-      <button id="demo" class="pill" type="button">no mic? play a demo tune</button>
-      <button id="play" class="pill" type="button" disabled>play the poster</button>
-      <button id="share" class="pill" type="button" disabled>copy link</button>
-      <button id="again" class="pill" type="button" disabled>start over</button>
+      <button id="demo" class="chip" type="button">no mic? play a demo tune</button>
+      <button id="play" class="chip" type="button" disabled>play the poster</button>
+      <button id="share" class="chip" type="button" disabled>copy link</button>
+      <button id="again" class="chip" type="button" disabled>start over</button>
     </div>
 
     <div class="save">
-      <span class="save-head">keep it</span>
+      <span class="save-head"><svg class="star" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-17 5-5 17-4 8 4 11 16 0 10-11 16-8 4-17-4-5-5z"/></svg>keep it</span>
       <div class="save-row">
-        <button id="png" class="pill" type="button" disabled>poster png</button>
-        <button id="svg" class="pill" type="button" disabled>svg</button>
+        <button id="png" class="chip" type="button" disabled>poster png</button>
+        <button id="svg" class="chip" type="button" disabled>svg</button>
       </div>
     </div>
   </section>
 
   <section class="right">
-    <div class="poster" id="poster" aria-label="Your poster"></div>
+    <div class="poster-frame">
+      <span class="tape tape-l" aria-hidden="true"></span>
+      <span class="tape tape-r" aria-hidden="true"></span>
+      <div class="poster" id="poster" aria-label="Your poster"></div>
+      <span class="stamp stamp-print" aria-hidden="true">printed<br>by the<br><b>AI</b></span>
+      <svg class="spark spark-a" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-26V-8M0 8V26M-26 0H-8M8 0H26M-17-17l7 7M10 10l7 7M17-17l-7 7M-10 10l-7 7"/></svg>
+      <svg class="spark spark-b" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-26V-8M0 8V26M-26 0H-8M8 0H26"/></svg>
+    </div>
   </section>
 
   <section class="legend">
+    <span class="tag tag-key" aria-hidden="true">KEY</span>
     <h2>what each sound draws</h2>
     <ul id="legend"></ul>
     <p class="legend-more">The biggest share of what the AI heard picks the poster's colour and its headline. Time runs along the dotted line like a snake. Higher notes sit higher on it, louder sounds draw fatter shapes.</p>
