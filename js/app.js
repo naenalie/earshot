@@ -1,8 +1,8 @@
-import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=14';
-import { GROUPS } from './groups.js?v=14';
-import { Listener, Player } from './audio.js?v=14';
-import { encode, decode, quantize } from './codec.js?v=14';
-import { loadEar } from './ear.js?v=14';
+import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=15';
+import { GROUPS } from './groups.js?v=15';
+import { Listener, Player } from './audio.js?v=15';
+import { encode, decode, quantize } from './codec.js?v=15';
+import { loadEar } from './ear.js?v=15';
 
 const $ = (id) => document.getElementById(id);
 const posterEl = $('poster');
@@ -62,9 +62,9 @@ function showSummary() {
   const { summary } = renderPoster(frames);
   showGuess(
     summary.shares.slice(0, 3).map((s) => ({ name: s.name, score: s.pct / 100 })),
-    summary.shares.length ? 'that was the whole take' : '',
+    summary.shares.length ? 'itu semua rekamanmu' : '',
   );
-  $('aiHead').textContent = 'the AI heard, in total';
+  $('aiHead').textContent = 'total yang didengar AI';
 }
 
 function hasSomething() {
@@ -83,9 +83,9 @@ function refreshButtons() {
   micBtn.disabled = mode === 'loading' || mode === 'playing';
   micBtn.classList.toggle('on', mode === 'listening');
   micBtn.classList.toggle('loading', mode === 'loading');
-  micBtn.setAttribute('aria-label', mode === 'listening' ? 'Stop listening' : 'Start listening with your microphone');
-  micLabel.textContent = mode === 'listening' ? 'tap to stop' : mode === 'loading' ? 'waking up the AI…' : 'tap the mic & make noise';
-  $('play').querySelector('.tab-text').textContent = mode === 'playing' ? 'stop' : 'play it';
+  micBtn.setAttribute('aria-label', mode === 'listening' ? 'Berhenti mendengarkan' : 'Mulai mendengarkan lewat mikrofonmu');
+  micLabel.textContent = mode === 'listening' ? 'ketuk untuk berhenti' : mode === 'loading' ? 'membangunkan AI…' : 'ketuk mik & bersuaralah';
+  $('play').querySelector('.tab-text').textContent = mode === 'playing' ? 'stop' : 'putar';
   $('play').classList.toggle('is-on', mode === 'playing');
   $('demo').classList.toggle('is-on', mode === 'listening' && listenKind === 'demo');
 }
@@ -95,14 +95,14 @@ async function startListening(kind) {
   listenKind = kind;
   mode = 'loading';
   refreshButtons();
-  say('Waking up the AI. The first time it downloads about 8 MB, then your browser keeps it.');
+  say('Membangunkan AI. Pertama kali, ia mengunduh sekitar 8 MB, lalu browsermu menyimpannya.');
   try {
     await loadEar();
   } catch (err) {
     console.error(err);
     mode = 'idle';
     refreshButtons();
-    say('The AI could not start in this browser. A recent Chrome, Edge, Firefox or Safari should work.');
+    say('AI-nya tidak bisa jalan di browser ini. Coba Chrome, Edge, Firefox atau Safari versi baru.');
     return;
   }
 
@@ -110,7 +110,7 @@ async function startListening(kind) {
   let demoLength = 0;
   try {
     if (kind === 'mic') {
-      say('Asking for your mic…');
+      say('Minta izin mikrofon…');
       await listener.useMic();
     } else {
       demoLength = await listener.useDemo();
@@ -121,8 +121,8 @@ async function startListening(kind) {
     mode = 'idle';
     refreshButtons();
     say(err && err.name === 'NotAllowedError'
-      ? 'The mic is blocked. Allow it in your browser, or play the demo tune.'
-      : 'No mic found here. Try the demo tune instead.');
+      ? 'Mikrofonnya diblokir. Izinkan di browsermu, atau putar lagu demo.'
+      : 'Mikrofon tidak ditemukan. Coba lagu demo saja.');
     return;
   }
 
@@ -130,7 +130,7 @@ async function startListening(kind) {
   group = 0;
   groupFrom = 0;
   history.replaceState(null, '', location.pathname);
-  $('aiHead').textContent = 'the AI is hearing';
+  $('aiHead').textContent = 'AI sedang mendengar';
   mode = 'listening';
   refreshButtons();
   draw({ cursor: 0 });
@@ -140,7 +140,7 @@ async function startListening(kind) {
       frames.push(quantize({ ...f, g: group }));
       setLevel(f.level);
       const left = MAX_SECONDS - frames.length / FPS;
-      say(`<span class="big">${(frames.length / FPS).toFixed(1)}s</span>${kind === 'demo' ? 'listening to the demo tune' : `listening… ${Math.ceil(left)}s left`}`);
+      say(`<span class="big">${(frames.length / FPS).toFixed(1)}s</span>${kind === 'demo' ? 'mendengarkan lagu demo' : `mendengarkan… sisa ${Math.ceil(left)} detik`}`);
       const now = performance.now();
       if (now - lastDraw > 90) {
         draw({ cursor: frames.length });
@@ -156,8 +156,8 @@ async function startListening(kind) {
       for (let i = from; i < frames.length; i++) frames[i].g = group;
       groupFrom = frames.length;
       const g = GROUPS[group];
-      const quiet = heard.top.length && heard.top[0].name === 'Silence';
-      showGuess(heard.top, DEBUG ? heard.debug : quiet ? 'quiet… nothing to draw' : `so it draws ${g.draws}`);
+      const quiet = heard.top.length && heard.top[0].name === 'Hening';
+      showGuess(heard.top, DEBUG ? heard.debug : quiet ? 'sepi… belum ada yang digambar' : `jadi digambar: ${g.draws}`);
     },
   );
   if (kind === 'demo') stopTimer = setTimeout(stopListening, (demoLength + 0.6) * 1000);
@@ -177,11 +177,11 @@ function stopListening() {
   if (hasSomething()) {
     const { summary } = renderPoster(frames);
     const top = summary.shares[0];
-    say(`<span class="big">${top.pct}%</span>${top.name}. That's your poster. Press play and it plays back what it heard.`);
+    say(`<span class="big">${top.pct}%</span>${top.name}. Itu postermu. Tekan putar untuk mendengar ulang apa yang ditangkap AI.`);
     history.replaceState(null, '', `#v=${encode(frames)}`);
     showSummary();
   } else {
-    say('It was too quiet to draw anything. Try a bit closer to the mic.');
+    say('Terlalu pelan untuk digambar. Coba lebih dekat ke mik.');
   }
   refreshButtons();
 }
@@ -196,7 +196,7 @@ async function togglePlay() {
   const { startedAt, ctx } = await player.play(frames);
   mode = 'playing';
   refreshButtons();
-  say('Playing it back…');
+  say('Memutar ulang…');
   const step = () => {
     const i = Math.floor((ctx.currentTime - startedAt) * FPS);
     if (i >= frames.length) {
@@ -217,7 +217,7 @@ function stopPlaying() {
   mode = 'idle';
   setLevel(0);
   draw();
-  say('Save it as a picture, or send the link so someone else can play it.');
+  say('Simpan sebagai gambar, atau kirim link-nya supaya orang lain bisa memutarnya.');
   refreshButtons();
 }
 
@@ -227,8 +227,8 @@ function startOver() {
   history.replaceState(null, '', location.pathname);
   draw();
   showGuess([], '');
-  $('aiHead').textContent = 'the AI is hearing';
-  say('Up to 40 seconds. Mix it up: hum, then laugh, then clap.');
+  $('aiHead').textContent = 'AI sedang mendengar';
+  say('Maksimal 40 detik. Campur saja: bersenandung, tertawa, lalu tepuk tangan.');
   refreshButtons();
 }
 
@@ -292,27 +292,27 @@ async function savePng() {
     const canvas = await posterCanvas(2);
     canvas.toBlob((blob) => {
       download(blob, fileName('png'));
-      toast('Poster saved');
+      toast('Poster tersimpan');
     }, 'image/png');
   } catch (err) {
     console.error(err);
-    toast('This browser could not make the picture');
+    toast('Browser ini tidak bisa membuat gambarnya');
   }
 }
 
 async function saveSvg() {
   const { svg } = renderPoster(frames, { fontCss: await embeddedFonts() });
   download(new Blob([svg], { type: 'image/svg+xml' }), fileName('svg'));
-  toast('Saved as SVG');
+  toast('Tersimpan sebagai SVG');
 }
 
 async function copyLink() {
   const url = `${location.origin}${location.pathname}#v=${encode(frames)}`;
   try {
     await navigator.clipboard.writeText(url);
-    toast('Link copied. Whoever opens it gets your poster and can play it.');
+    toast('Link disalin. Siapa pun yang membukanya akan melihat postermu dan bisa memutarnya.');
   } catch {
-    window.prompt('Copy this link:', url);
+    window.prompt('Salin link ini:', url);
   }
 }
 
@@ -330,10 +330,10 @@ function loadFromLink() {
     frames = decode(m[1]);
     draw();
     showSummary();
-    say('Someone made this poster with their voice. Press play to hear it.');
+    say('Seseorang membuat poster ini dengan suaranya. Tekan putar untuk mendengarnya.');
     return true;
   } catch {
-    say('That link didn’t hold a poster. Make a new one.');
+    say('Link itu tidak berisi poster. Yuk bikin yang baru.');
     return false;
   }
 }

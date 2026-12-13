@@ -3,7 +3,8 @@
 // site; no sound leaves the page.
 
 import { AudioClassifier, FilesetResolver } from '../vendor/mediapipe/audio_bundle.mjs';
-import { groupScores } from './groups.js?v=14';
+import { groupScores } from './groups.js?v=15';
+import { labelId } from './labels-id.js?v=15';
 
 let classifier = null;
 let loading = null;
@@ -40,7 +41,7 @@ export function hear(samples, sampleRate) {
   for (let i = 0; i < samples.length; i++) sq += samples[i] * samples[i];
   return {
     debug: `rms ${Math.sqrt(sq / samples.length).toFixed(4)} · ${samples.length} @ ${sampleRate} · ${results.length} windows`,
-    top: cats.slice(0, 3).map((c) => ({ name: c.displayName || c.categoryName, score: c.score })),
+    top: cats.slice(0, 3).map((c) => ({ name: labelId(c.categoryName || c.displayName), score: c.score })),
     group,
     scores,
   };

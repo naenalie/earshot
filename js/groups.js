@@ -2,14 +2,14 @@
 // the poster knows how to draw.
 
 export const GROUPS = [
-  { key: 'other', name: 'other sounds', title: 'NOISE!', draws: 'confetti' },
-  { key: 'sing', name: 'singing & music', title: 'SING IT', draws: 'a ribbon' },
-  { key: 'hum', name: 'humming', title: 'HMMMM', draws: 'rings' },
-  { key: 'talk', name: 'talking', title: 'SAY IT', draws: 'word bricks' },
-  { key: 'laugh', name: 'laughter', title: 'HA HA HA', draws: 'bubbles' },
-  { key: 'clap', name: 'claps & taps', title: 'CLAP!', draws: 'bursts' },
-  { key: 'whistle', name: 'whistling', title: 'WHISTLE', draws: 'curls' },
-  { key: 'breath', name: 'breath & sighs', title: 'BREATHE', draws: 'clouds' },
+  { key: 'other', name: 'suara lain', title: 'BERISIK!', draws: 'konfeti' },
+  { key: 'sing', name: 'nyanyian & musik', title: 'NYANYI!', draws: 'pita' },
+  { key: 'hum', name: 'senandung', title: 'HMMMM', draws: 'lingkaran' },
+  { key: 'talk', name: 'bicara', title: 'NGOMONG!', draws: 'bata kata' },
+  { key: 'laugh', name: 'tawa', title: 'WKWKWK', draws: 'gelembung' },
+  { key: 'clap', name: 'tepukan & ketukan', title: 'PROK PROK!', draws: 'letupan' },
+  { key: 'whistle', name: 'siulan', title: 'FIUU FIUU', draws: 'spiral' },
+  { key: 'breath', name: 'napas & desahan', title: 'HUFFT', draws: 'awan' },
 ];
 
 const EXACT = {

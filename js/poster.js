@@ -7,7 +7,8 @@
 //   g  what the AI heard, an index into GROUPS
 //   o  true when a new sound starts
 
-import { GROUPS } from './groups.js?v=14';
+import { GROUPS } from './groups.js?v=15';
+import { KOALA } from './koala.js?v=15';
 
 export const FPS = 20;
 export const MAX_SECONDS = 40;
@@ -399,18 +400,21 @@ function headline(title, color) {
 
 function footer(sum, fg, accent, number) {
   const lines = sum.shares.slice(0, 3);
-  let out = `<text x="70" y="1048" font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="30" fill="${accent}">the AI heard</text>`;
+  let out = `<text x="70" y="1048" font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="30" fill="${accent}">kata AI</text>`;
   if (!lines.length) {
-    out += `<text x="70" y="1090" font-family="Poppins, sans-serif" font-weight="700" font-size="28" fill="${fg}">nothing yet</text>`;
+    out += `<text x="70" y="1090" font-family="Poppins, sans-serif" font-weight="700" font-size="28" fill="${fg}">belum ada</text>`;
   }
   lines.forEach((s, k) => {
     out += `<text x="70" y="${1088 + k * 38}" font-family="Poppins, sans-serif" font-weight="700" font-size="30" fill="${fg}">${s.pct}% ${esc(s.name)}</text>`;
   });
   out += `<text x="830" y="1100" text-anchor="end" font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="64" fill="${fg}">${sum.seconds.toFixed(1)}s</text>`;
   if (sum.note) {
-    out += `<text x="830" y="1140" text-anchor="end" font-family="Poppins, sans-serif" font-weight="700" font-size="28" fill="${fg}">mostly ${esc(sum.note)}</text>`;
+    out += `<text x="830" y="1140" text-anchor="end" font-family="Poppins, sans-serif" font-weight="700" font-size="28" fill="${fg}">kebanyakan ${esc(sum.note)}</text>`;
   }
   out += `<text x="830" y="1172" text-anchor="end" font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="24" fill="${accent}">earshot no. ${String(number % 10000).padStart(4, '0')}</text>`;
+  // naenalie's watermark
+  out += `<g transform="translate(452 1146) scale(0.5)">${KOALA}</g>`
+    + `<text x="490" y="1172" font-family="Chewy, Arial Rounded MT Bold, sans-serif" font-size="24" fill="${accent}">naenalie</text>`;
   return out;
 }
 
@@ -430,7 +434,7 @@ export function renderPoster(allFrames, opts = {}) {
   const number = posterNumber(allFrames);
   const rand = rng(number);
   const path = makePath(Math.max(allFrames.length, opts.cursor ?? 0, 1));
-  const title = frames.some(loud) ? GROUPS[sum.top].title : 'SAY SOMETHING';
+  const title = frames.some(loud) ? GROUPS[sum.top].title : 'AYO BERSUARA';
 
   let art = '';
   for (const e of events(frames)) {
