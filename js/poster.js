@@ -7,7 +7,7 @@
 //   g  what the AI heard, an index into GROUPS
 //   o  true when a new sound starts
 
-import { GROUPS } from './groups.js?v=7';
+import { GROUPS } from './groups.js?v=8';
 
 export const FPS = 20;
 export const MAX_SECONDS = 40;

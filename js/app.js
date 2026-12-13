@@ -1,8 +1,8 @@
-import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=7';
-import { GROUPS } from './groups.js?v=7';
-import { Listener, Player } from './audio.js?v=7';
-import { encode, decode, quantize } from './codec.js?v=7';
-import { loadEar } from './ear.js?v=7';
+import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=8';
+import { GROUPS } from './groups.js?v=8';
+import { Listener, Player } from './audio.js?v=8';
+import { encode, decode, quantize } from './codec.js?v=8';
+import { loadEar } from './ear.js?v=8';
 
 const $ = (id) => document.getElementById(id);
 const posterEl = $('poster');
@@ -24,6 +24,7 @@ let lastDraw = 0;
 let group = 0; // what the AI heard most recently
 let groupFrom = 0; // first frame that has not had a guess yet
 let listenKind = null;
+const DEBUG = /debug/.test(location.search);
 
 function draw(opts = {}) {
   posterEl.innerHTML = renderPoster(frames, opts).svg;
@@ -156,7 +157,7 @@ async function startListening(kind) {
       groupFrom = frames.length;
       const g = GROUPS[group];
       const quiet = heard.top.length && heard.top[0].name === 'Silence';
-      showGuess(heard.top, quiet ? 'quiet… nothing to draw' : `so it draws ${g.draws}`);
+      showGuess(heard.top, DEBUG ? heard.debug : quiet ? 'quiet… nothing to draw' : `so it draws ${g.draws}`);
     },
   );
   if (kind === 'demo') stopTimer = setTimeout(stopListening, (demoLength + 0.6) * 1000);
