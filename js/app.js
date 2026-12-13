@@ -1,8 +1,8 @@
-import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=8';
-import { GROUPS } from './groups.js?v=8';
-import { Listener, Player } from './audio.js?v=8';
-import { encode, decode, quantize } from './codec.js?v=8';
-import { loadEar } from './ear.js?v=8';
+import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=9';
+import { GROUPS } from './groups.js?v=9';
+import { Listener, Player } from './audio.js?v=9';
+import { encode, decode, quantize } from './codec.js?v=9';
+import { loadEar } from './ear.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 const posterEl = $('poster');
@@ -85,7 +85,7 @@ function refreshButtons() {
   micBtn.classList.toggle('loading', mode === 'loading');
   micBtn.setAttribute('aria-label', mode === 'listening' ? 'Stop listening' : 'Start listening with your microphone');
   micLabel.textContent = mode === 'listening' ? 'tap to stop' : mode === 'loading' ? 'waking up the AI…' : 'tap the mic & make noise';
-  $('play').textContent = mode === 'playing' ? 'stop' : 'play the poster';
+  $('play').querySelector('.tab-text').textContent = mode === 'playing' ? 'stop' : 'play it';
   $('play').classList.toggle('is-on', mode === 'playing');
   $('demo').classList.toggle('is-on', mode === 'listening' && listenKind === 'demo');
 }

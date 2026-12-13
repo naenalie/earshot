@@ -5,60 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earshot · an AI listens, then prints you a poster</title>
 <meta name="description" content="Sing, talk, laugh, whistle or clap. A sound-recognition AI running in your browser works out what it hears and prints it as a one-of-a-kind poster.">
-<meta name="theme-color" content="#293379">
-<link rel="stylesheet" href="css/style.css?v=8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5a300' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M11 20c0-6 2-10 6-10s5 3 5 5-3 3-3 5-1 3-3 3' fill='none' stroke='%23141414' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#b9c7f0">
+<link rel="preload" href="fonts/PatrickHand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5a300' stroke='%232b2622' stroke-width='3'/%3E%3Cpath d='M11 20c0-6 2-10 6-10s5 3 5 5-3 3-3 5-1 3-3 3' fill='none' stroke='%232b2622' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<svg class="doodles" aria-hidden="true" viewBox="0 0 1440 1700" preserveAspectRatio="none">
-  <g stroke="#e5a300" stroke-width="7" stroke-linecap="round" fill="none">
-    <path d="M90 260l26-10M140 330l10 24M60 420l28 6M1330 120l-14 22M1380 190l26 4M1290 520l20-16M1360 880l-26 8M120 1180l22 14M70 1260l-6 26M1340 1400l24-12M700 1620l18 18M820 1580l-20 12"/>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <filter id="rough-lg"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+</svg>
+
+<svg class="sky-doodles" aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMin slice">
+  <g fill="#fbf6e9" stroke="#2b2622" stroke-width="3" stroke-linejoin="round" filter="url(#rough)">
+    <path d="M120 118c-6-22 20-36 36-22 6-24 44-26 50-2 22-6 34 18 18 30h-98c-12 0-14-6-6-6z"/>
+    <path d="M1210 84c-4-18 18-30 32-18 6-22 42-22 46 0 18-4 28 16 14 26h-86c-10 0-12-8-6-8z"/>
+    <path d="M720 40c-3-14 13-22 24-13 4-16 30-16 33 0 14-3 21 12 10 19h-63c-8 0-9-6-4-6z"/>
   </g>
-  <g fill="#f3a6c0">
-    <circle cx="1260" cy="300" r="8"/><circle cx="1290" cy="330" r="5"/><circle cx="200" cy="1100" r="7"/><circle cx="230" cy="1080" r="4"/><circle cx="1180" cy="1300" r="6"/>
+  <g fill="none" stroke="#2b2622" stroke-width="2.5" stroke-linecap="round">
+    <path d="M420 70q8-8 16 0q8-8 16 0"/><path d="M470 52q6-6 12 0q6-6 12 0"/>
+    <path d="M1010 150q8-8 16 0q8-8 16 0"/>
   </g>
-  <path d="M40 700c30-20 50 20 80 0s50 20 80 0" stroke="#a6af32" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M1250 1000c30-20 50 20 80 0s50 20 80 0" stroke="#ee7302" stroke-width="7" fill="none" stroke-linecap="round"/>
 </svg>
 
 <main class="page">
+  <header class="top">
+    <a class="hang-tag" href="#how"><span class="hang-big">AI</span><span>on your<br>device</span></a>
+    <h1 class="title">EARSHOT</h1>
+    <p class="title-sub">an AI listens to you, then prints what it heard</p>
+  </header>
+
   <section class="left">
-    <h1 class="title">
-      <svg viewBox="0 0 520 200" role="img" aria-label="Earshot">
-        <path id="titleArc" d="M30 185 Q260 -15 490 185" fill="none"/>
-        <text class="title-text"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">EARSHOT</textPath></text>
-      </svg>
-    </h1>
-    <p class="lede">Sing, talk, laugh, whistle or clap. An AI in your browser works out what it's hearing and prints it as a poster nobody else will ever get.</p>
+    <div class="paper card-main">
+      <span class="pin pin-red" aria-hidden="true"></span>
+      <h2 class="card-title">MAKE SOME NOISE</h2>
+      <span class="pill-tag">up to 40 sec</span>
 
-    <p class="badge-ai"><b>AI</b> runs on your device · knows <b>521</b> sounds</p>
-
-    <div class="mic-wrap">
-      <svg class="waves" viewBox="-160 -120 320 240" aria-hidden="true">
-        <g stroke="#e5a300" stroke-width="9" stroke-linecap="round" fill="none">
-          <path d="M-78 -40q-18 40 0 80"/><path d="M78 -40q18 40 0 80"/>
-          <path d="M-104 -62q-30 62 0 124"/><path d="M104 -62q30 62 0 124"/>
-          <path d="M-130 -84q-42 84 0 168"/><path d="M130 -84q42 84 0 168"/>
-        </g>
-      </svg>
-      <button id="rec" class="mic" type="button" aria-label="Start listening with your microphone">
-        <svg viewBox="-60 -80 120 170" aria-hidden="true">
-          <g class="mic-art">
-            <path d="M-34 6c0 30 14 44 34 44s34-14 34-44" fill="none" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
-            <path d="M0 50v26M-22 78h44" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
-            <rect x="-22" y="-66" width="44" height="92" rx="22" fill="#f3a6c0" stroke="#141414" stroke-width="7"/>
-            <path d="M-22 -30h18M-22 -14h12M-22 2h18" stroke="#141414" stroke-width="5" stroke-linecap="round"/>
+      <div class="mic-wrap">
+        <svg class="waves" viewBox="-160 -100 320 200" aria-hidden="true">
+          <g stroke="#2b2622" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M-78 -40q-18 40 0 80"/><path d="M78 -40q18 40 0 80"/>
+            <path d="M-104 -60q-30 60 0 120"/><path d="M104 -60q30 60 0 120"/>
+            <path d="M-130 -80q-42 80 0 160"/><path d="M130 -80q42 80 0 160"/>
           </g>
-          <rect class="stop-mark" x="-22" y="-22" width="44" height="44" rx="6" fill="#141414"/>
         </svg>
-      </button>
+        <button id="rec" class="mic" type="button" aria-label="Start listening with your microphone">
+          <svg viewBox="-60 -80 120 170" aria-hidden="true">
+            <g class="mic-art" stroke="#2b2622" stroke-width="5" stroke-linecap="round" fill="none">
+              <path d="M-34 6c0 30 14 44 34 44s34-14 34-44"/>
+              <path d="M0 50v26M-22 78h44"/>
+              <rect x="-22" y="-66" width="44" height="92" rx="22" fill="#fbf6e9"/>
+              <path d="M-22 -30h16M-22 -14h10M-22 2h16" stroke-width="4"/>
+            </g>
+            <rect class="stop-mark" x="-24" y="-24" width="48" height="48" rx="6" fill="#fbf6e9" stroke="#2b2622" stroke-width="5"/>
+          </svg>
+        </button>
+      </div>
       <p class="mic-label" id="micLabel">tap the mic &amp; make noise</p>
+
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 48 40" aria-hidden="true"><g fill="none" stroke="#2b2622" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="4" width="12" height="20" rx="6" fill="#ee7302"/><path d="M12 18c0 8 5 12 12 12s12-4 12-12M24 30v6M18 37h12"/></g></svg>
+          <span>tap the mic</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 40" aria-hidden="true"><g fill="none" stroke="#2b2622" stroke-width="3" stroke-linecap="round"><path d="M4 24q5-12 10 0t10 0 10 0 10 0" stroke="#293379"/><path d="M12 10l3 4M24 5v5M36 10l-3 4"/></g></svg>
+          <span>hum, laugh, clap</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 40" aria-hidden="true"><g stroke="#2b2622" stroke-width="3" stroke-linejoin="round"><rect x="12" y="4" width="24" height="32" fill="#e5a300"/><circle cx="20" cy="15" r="4" fill="#b81817"/><path d="M16 29q8-9 16 0" fill="none"/></g></svg>
+          <span>get a poster</span>
+        </li>
+      </ol>
+
+      <p class="status" id="status" role="status" aria-live="polite">Mix it up: hum, then laugh, then clap.</p>
+
+      <div class="actions">
+        <button id="demo" class="ribbon" type="button"><span class="tape tape-s" aria-hidden="true"></span><span class="btn-face">no mic? play a demo</span></button>
+        <button id="again" class="ticket" type="button" disabled><span class="btn-face">✦ start over ✦</span></button>
+      </div>
     </div>
 
-    <p class="status" id="status" role="status" aria-live="polite">Up to 40 seconds. Mix it up: hum, then laugh, then clap.</p>
-
-    <div class="ai" id="ai" aria-live="off">
-      <span class="tag tag-live" aria-hidden="true">LIVE</span>
+    <div class="paper note ai" id="ai" aria-live="off">
+      <span class="pin pin-blue" aria-hidden="true"></span>
+      <span class="label-live" aria-hidden="true">LIVE</span>
       <p class="ai-head" id="aiHead">the AI is hearing</p>
       <ol class="ai-bars" id="aiBars">
         <li><span class="ai-name">waiting…</span><span class="ai-bar"><i style="width:0%"></i></span><span class="ai-pct"></span></li>
@@ -67,21 +97,6 @@
       </ol>
       <p class="ai-draws" id="aiDraws">&nbsp;</p>
     </div>
-
-    <div class="actions">
-      <button id="demo" class="chip" type="button">no mic? play a demo tune</button>
-      <button id="play" class="chip" type="button" disabled>play the poster</button>
-      <button id="share" class="chip" type="button" disabled>copy link</button>
-      <button id="again" class="chip" type="button" disabled>start over</button>
-    </div>
-
-    <div class="save">
-      <span class="save-head"><svg class="star" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-17 5-5 17-4 8 4 11 16 0 10-11 16-8 4-17-4-5-5z"/></svg>keep it</span>
-      <div class="save-row">
-        <button id="png" class="chip" type="button" disabled>poster png</button>
-        <button id="svg" class="chip" type="button" disabled>svg</button>
-      </div>
-    </div>
   </section>
 
   <section class="right">
@@ -89,27 +104,56 @@
       <span class="tape tape-l" aria-hidden="true"></span>
       <span class="tape tape-r" aria-hidden="true"></span>
       <div class="poster" id="poster" aria-label="Your poster"></div>
-      <span class="stamp stamp-print" aria-hidden="true">printed<br>by the<br><b>AI</b></span>
-      <svg class="spark spark-a" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-26V-8M0 8V26M-26 0H-8M8 0H26M-17-17l7 7M10 10l7 7M17-17l-7 7M-10 10l-7 7"/></svg>
-      <svg class="spark spark-b" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-26V-8M0 8V26M-26 0H-8M8 0H26"/></svg>
     </div>
-  </section>
 
-  <section class="legend">
-    <span class="tag tag-key" aria-hidden="true">KEY</span>
-    <h2>what each sound draws</h2>
-    <ul id="legend"></ul>
-    <p class="legend-more">The biggest share of what the AI heard picks the poster's colour and its headline. Time runs along the dotted line like a snake. Higher notes sit higher on it, louder sounds draw fatter shapes.</p>
+    <nav class="tabs" aria-label="What to do with your poster">
+      <button id="play" class="tab tab-note" type="button" disabled>
+        <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M14 6l16 10-16 10z" fill="#b81817" stroke="#2b2622" stroke-width="3" stroke-linejoin="round"/></svg>
+        <span class="tab-text">play it</span>
+      </button>
+      <button id="share" class="tab tab-tag" type="button" disabled>
+        <svg viewBox="0 0 40 32" aria-hidden="true"><g fill="none" stroke="#2b2622" stroke-width="3"><rect x="4" y="11" width="18" height="10" rx="5"/><rect x="18" y="11" width="18" height="10" rx="5"/></g></svg>
+        <span class="tab-text">copy link</span>
+      </button>
+      <button id="png" class="tab tab-card" type="button" disabled>
+        <svg viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3l3.5 8.5 8.5 1-6.5 5.5 2 9-7.5-5-7.5 5 2-9-6.5-5.5 8.5-1z" fill="#e5a300" stroke="#2b2622" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <span class="tab-text">save png</span>
+      </button>
+      <button id="svg" class="tab tab-coin" type="button" disabled>
+        <svg viewBox="0 0 40 32" aria-hidden="true"><g fill="none" stroke="#2b2622" stroke-width="3" stroke-linecap="round"><path d="M12 8l-6 8 6 8M28 8l6 8-6 8M23 6l-6 20"/></g></svg>
+        <span class="tab-text">svg</span>
+      </button>
+    </nav>
   </section>
-
-  <footer class="notes">
-    <p><b>How the AI works.</b> Every half second the last second of sound goes through YAMNet, a sound-recognition model from Google that knows 521 kinds of sound. It runs on your device with MediaPipe. Pitch is tracked separately with the YIN algorithm.</p>
-    <p><b>Your mic stays here.</b> Nothing is uploaded. The share link only holds numbers (pitch, loudness, sound type), never a recording.</p>
-    <p class="corner">EARSHOT<br>a poster of what the AI heard</p>
-  </footer>
 </main>
 
+<section class="yard">
+  <svg class="bushes" aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path d="M0 60V34q30-30 60-8q24-26 56-4q30-22 58 2q28-30 64-6q30-24 62 0q24-20 52 4q36-28 70-4q28-24 60 2q30-26 64-2q26-24 58 2q34-28 70-2q30-24 60 0q28-26 62 0q30-20 58 2q32-26 68-2q28-24 60 0q30-22 60 2q34-28 68-2q24-20 52 0q32-24 66 4q28-26 58-2q26-18 54 4V60z" fill="#607829" stroke="#2b2622" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <div class="yard-inner">
+    <h2 class="sign"><span class="pin pin-orange" aria-hidden="true"></span>what each sound draws</h2>
+    <div class="plot">
+      <ul id="legend"></ul>
+    </div>
+    <p class="yard-note">The biggest share of what the AI heard picks the poster's colour and its headline. Time runs along the dotted line like a snake. Higher notes sit higher on it, louder sounds draw fatter shapes.</p>
+
+    <footer class="notes" id="how">
+      <div class="paper note small">
+        <span class="pin pin-blue" aria-hidden="true"></span>
+        <h3>how the AI works</h3>
+        <p>Every half second, the last second of sound goes through YAMNet, a sound-recognition model from Google that knows 521 kinds of sound. It runs on your device with MediaPipe. Pitch is tracked on its own with the YIN algorithm.</p>
+      </div>
+      <div class="paper note small tilt">
+        <span class="pin pin-red" aria-hidden="true"></span>
+        <h3>your mic stays here</h3>
+        <p>Nothing is uploaded. The share link only holds numbers (pitch, loudness, sound type), never a recording.</p>
+      </div>
+    </footer>
+  </div>
+</section>
+
 <div class="toast" id="toast" role="alert"></div>
-<script type="module" src="js/app.js?v=8"></script>
+<script type="module" src="js/app.js?v=9"></script>
 </body>
 </html>
