@@ -1,8 +1,8 @@
-import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=4';
-import { GROUPS } from './groups.js?v=4';
-import { Listener, Player } from './audio.js?v=4';
-import { encode, decode, quantize } from './codec.js?v=4';
-import { loadEar } from './ear.js?v=4';
+import { FPS, MAX_SECONDS, renderPoster, legendGlyph, posterNumber } from './poster.js?v=5';
+import { GROUPS } from './groups.js?v=5';
+import { Listener, Player } from './audio.js?v=5';
+import { encode, decode, quantize } from './codec.js?v=5';
+import { loadEar } from './ear.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const posterEl = $('poster');
@@ -43,7 +43,7 @@ function toast(text) {
 
 function setLevel(level) {
   waves.forEach((w, i) => {
-    w.style.opacity = level > 0.1 + Math.floor(i / 2) * 0.2 ? 1 : 0.25;
+    w.style.opacity = level > 0.1 + Math.floor(i / 2) * 0.2 ? 1 : 0.4;
   });
 }
 
